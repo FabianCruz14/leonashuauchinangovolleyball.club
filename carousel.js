@@ -8,7 +8,7 @@ const CONFIG = {
   // Agrega o mueve números separados por comas.
   // Si un número está en ambas listas, gana "pagados".
   apartados: [],
-  pagados: [],
+  pagados: [14],
 };
 // ===================================
 
