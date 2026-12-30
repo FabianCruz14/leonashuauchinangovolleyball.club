@@ -1,0 +1,995 @@
+/* ==========================================================================
+   BASE Y ESTILOS COMPARTIDOS
+   ========================================================================== */
+:root {
+  --morado: #6432c7;
+  --morado-oscuro: #240961;
+  --azul: #0b0be2;
+  --fondo-tarjeta: rgba(255, 255, 255, 0.1);
+  --borde-suave: rgba(255, 255, 255, 0.22);
+  --texto: #ffffff;
+  --texto-suave: rgba(255, 255, 255, 0.85);
+  --amarillo: #f59e0b;
+  --rojo-suave: #991b1b;
+  --verde-wa: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 120px; /* espacio para la barra fija de boletos en rifa.html */
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(160deg, var(--morado) 0%, var(--azul) 100%);
+  min-height: 100vh;
+}
+
+body.home {
+  padding-bottom: 32px; /* index.html no usa la barra fija */
+}
+
+#nosotros,
+#torneos {
+  scroll-margin-top: 24px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 18px;
+}
+
+.tarjeta {
+  margin: 1rem;
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.seccion-head {
+  margin-bottom: 14px;
+}
+
+.seccion-head h2 {
+  margin: 0 0 6px;
+}
+
+.seccion-head--center {
+  text-align: center;
+}
+
+.nota {
+  margin: 0 0 2rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   INDEX (index.html)
+   ========================================================================== */
+
+/* --- Banner superior promocional --- */
+.bannerPartner {
+  min-height: 2rem;
+  padding: 6px 12px;
+  background: rgba(211, 103, 238, 0.12);
+  display: grid;
+  place-items: center;
+}
+
+.bannerPartner a {
+  display: block;
+  width: 100%;
+}
+
+.bannerPartner__text {
+  margin: 0;
+  color: var(--texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* --- Hero del inicio --- */
+.hero {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-banner {
+  display: block;
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+
+.logo-banner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;}
+
+.hero-text {
+  max-width: 720px;
+  margin: 1.25rem auto 0;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.hero__actions-home {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1rem;
+}
+.golden{
+  background: linear-gradient(90deg, #facc15 0%, #f97316 100%);
+  color: #111827;
+}
+
+.button-rifa,
+.hero__cta {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+  .golden{
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--rojo-suave);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+
+
+.button-rifa:hover,
+.hero__cta:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+/* --- Quiénes somos: Misión, Visión y Valores --- */
+.mv-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.mv-card {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.mv-card__eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mv{
+  font-size: 1.5rem;
+}
+
+.mv-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.mv-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.valores-wrap {
+  margin-top: 18px;
+}
+
+.valores-title {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  text-align: center;
+  
+}
+
+.valor-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 3px;
+  text-align: center;
+}
+
+.valor-item strong {
+  font-size: 0.92rem;
+  .compite {
+    margin-bottom: 0;
+    margin-top: 1rem;
+    text-align: center;
+  }
+}
+
+.valor-item span {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--texto-suave);
+}
+
+/* --- Carrusel de torneos --- */
+.carrusel {
+  position: relative;
+}
+
+.carrusel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: 14px;
+  border: 1px solid var(--borde-suave);
+  background: var(--morado-oscuro);
+}
+
+.carrusel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.carrusel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* cambia a "top" si se corta alguna cabeza */
+  display: block;
+}
+
+.carrusel__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(16, 6, 44, 0.9), transparent);
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.carrusel__caption strong {
+  font-size: 0.95rem;
+}
+
+.carrusel__caption span {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+}
+
+.carrusel__btn {
+  position: absolute;
+  top: calc(50% - 11px);
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 8, 56, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--texto);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.carrusel__btn--prev {
+  left: 10px;
+}
+
+.carrusel__btn--next {
+  right: 10px;
+}
+
+.carrusel__btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.carrusel__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.carrusel__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.carrusel__dot.activo {
+  width: 24px;
+  background: #ffffff;
+}
+
+/* --- Banner destacado de la rifa --- */
+.rifa-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.rifa-banner__img {
+  width: min(100%, 260px);
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borde-suave);
+  background: var(--morado-oscuro);
+}
+
+.rifa-banner__img a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rifa-banner__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rifa-banner__content {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.rifa-banner__content h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.rifa-banner__content .nota {
+  margin: 0 0 0.5rem;
+}
+
+/* --- Comunidad del voleibol (FMVB, AVEP, CAVEP, COBAEP) --- */
+.respaldo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.respaldo-item {
+  margin: 0;
+  padding: 16px 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.respaldo-item img {
+  width: 100%;
+  max-width: 112px;
+  height: 96px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.respaldo-item figcaption {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--texto-suave);
+}
+/* --- Formulario de informes por WhatsApp --- */
+.form-info {
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.form-info__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.form-info__campo {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.form-info__campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.form-info__campo input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-suave);
+  background: rgba(255, 255, 255, 0.95);
+  color: #111827;
+  font-family: inherit;
+  font-size: 1rem; /* evita el zoom automático al escribir en iPhone */
+}
+
+.form-info__campo input:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.btn-whatsapp--full {
+  width: 100%;
+  min-height: 48px;
+  font-size: 0.95rem;
+  align-items: center;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn-whatsapp--full:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+
+/* ##########################################################################
+   ###                      ESTILOS DE RIFA (rifa.html)                   ###
+   ########################################################################## */
+
+/* --- Barra superior de la rifa (logo club | logo rifa | Inicio) --- */
+/* Nota: sin z-index ni backdrop-filter para que mix-blend-mode: screen funcione */
+.topbar {
+  padding: 12px 16px;
+  margin-bottom: 6px;
+}
+
+.topbar-rifa {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.topbar__logo {
+  width: clamp(48px, 16vw, 84px);
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.topbar__logorifa {
+  width: 12rem;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.topbar__link {
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.15s ease;
+}
+
+.topbar__link:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- Lista de premios --- */
+.lista-premios {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.lista-premios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 0.9rem;
+}
+
+/* --- Bloque ¿Para qué es? / ¿Por qué comprar? --- */
+.info-dos-columnas {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+}
+
+.info-dos-columnas h3 {
+  margin: 0 0 6px;
+}
+
+.info-dos-columnas p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* --- Selector de boletos --- */
+.encabezado-boletos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.encabezado-boletos h2 {
+  margin: 0;
+}
+
+.contador {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#buscar {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-suave);
+  background: rgba(255, 255, 255, 0.95);
+  color: #111827;
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 135px;
+}
+
+.btn-filtro {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-suave);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-filtro.activo {
+  background: #ffffff;
+  color: var(--morado);
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+.leyenda span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muestra {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.muestra.disponible {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.muestra.seleccionado {
+  background: #ffffff;
+}
+
+.muestra.apartado {
+  background: var(--amarillo);
+}
+
+.muestra.pagado {
+  background: var(--rojo-suave);
+}
+
+.grid-boletos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 8px;
+}
+
+.boleto {
+  padding: 10px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--texto);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.boleto:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.boleto.seleccionado {
+  background: #ffffff;
+  color: var(--morado);
+  border-color: #ffffff;
+  transform: scale(1.04);
+}
+
+.boleto.apartado {
+  background: var(--amarillo);
+  color: #1f2937;
+  border-color: var(--amarillo);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.boleto.pagado {
+  background: var(--rojo-suave);
+  color: rgba(255, 255, 255, 0.65);
+  border-color: transparent;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.boleto.oculto {
+  display: none;
+}
+
+/* --- Barra fija de selección y WhatsApp --- */
+.barra-seleccion {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #111827;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+}
+
+.barra-seleccion.oculta {
+  display: none;
+}
+
+.barra-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.barra-info small {
+  color: #d1d5db;
+  font-size: 0.78rem;
+  word-break: break-word;
+}
+
+.barra-acciones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-secundario,
+.btn-whatsapp {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-secundario {
+  background: #374151;
+  color: #ffffff;
+}
+
+.btn-whatsapp {
+  background: var(--verde-wa);
+  color: #ffffff;
+}
+
+/* ##########################################################################
+   ###                    FIN DE ESTILOS DE RIFA                          ###
+   ########################################################################## */
+
+
+/* ==========================================================================
+   FOOTER COMPARTIDO
+   ========================================================================== */
+.footer {
+  width: 100%;
+  max-width: 920px;
+  margin: 28px auto 0;
+  padding: 18px 16px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  color: var(--texto-suave);
+}
+
+.footer p,
+.footer__copy {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.footer__domain {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE (TABLET Y ESCRITORIO: 640px+)
+   ========================================================================== */
+@media (min-width: 640px) {
+  /* --- INDEX --- */
+  h2{
+    font-size: 2rem;
+  }
+  .nota{
+    font-size: 1.6rem;
+  }
+  .mv-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-text{
+    width: 50rem;
+    margin: 0;
+    font-size: 2rem;
+  }
+  .button-rifa,
+  .golden{
+    font-size: 1.6rem;
+  }
+
+  .valores-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .topbar__logorifa{
+    width: 30rem;
+  }
+  .carrusel__slide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .rifa-banner {
+    grid-template-columns: 220px 1fr;
+    justify-items: stretch;
+    gap: 24px;
+    text-align: left;
+  }
+  .logo-banner {
+    width: auto;
+    max-width: 100%;
+  }
+  .btn-whatsapp--full {
+  width: 50%;
+  align-items: center;
+}
+
+  .logo-banner img {
+    height: 190px; /* sube o baja este valor hasta que te guste en desktop */
+    width: auto;
+    max-width: 100%;
+  }
+
+  .rifa-banner__img {
+    width: 100%;
+    max-width: none;
+  }
+
+  .rifa-banner__content {
+    justify-items: start;
+  }
+
+  .rifa-banner__content h2,
+  .rifa-banner__content .nota {
+    text-align: left;
+  }
+  h4{
+    font-size: 1.5rem;
+  }
+
+  /* --- RIFA --- */
+  .topbar__link{
+    font-size: 1.4rem;
+    padding: 12px 18px;
+  }
+  .lista-premios li {
+  font-size: 1.6rem;
+}
+  .info-dos-columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .encabezado-boletos {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .form-info__grid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .encabezado-boletos h2 {
+    text-align: left;
+  }
+
+  .leyenda {
+    justify-content: flex-start;
+  }
+  .carrusel__caption strong {
+    font-size: 3rem;
+  }
+
+  .carrusel__caption span {
+    font-size: 1.8rem;
+    color: var(--texto-suave);
+  }
+}

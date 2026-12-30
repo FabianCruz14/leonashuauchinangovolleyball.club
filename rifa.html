@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa con Causa | Leonas Huauchinango</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/webp" href="../img/logo.webp" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="topbar">
+      <div class="topbar-rifa">
+        <nav class="topbar__nav" aria-label="Navegación principal">
+            <a href="index.html" class="topbar__brand">
+              <img src="../img/logo.webp" alt="Escudo Leonas Huauchinango" class="topbar__logo" />
+            </a>
+            <img src="../img/logorifa.webp" alt="Escudo Leonas Huauchinango" class="topbar__logorifa" />
+          <a href="index.html" class="topbar__link">Inicio</a>
+        </nav>
+      </div>
+    </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Premios</h2>
+      <ul class="lista-premios">
+        <li><span>1.º lugar</span><strong>$6,700 MXN efectivo</strong></li>
+        <li><span>2.º lugar</span><strong>$3,000 MXN efectivo</strong></li>
+        <li><span>3.º lugar</span><strong>$1,500 MXN efectivo</strong></li>
+        <li><span>4.º y 5.º lugar</span><strong>Balón Molten 4500</strong></li>
+      </ul>
+      <p class="nota">Participa desde todo México: premios en efectivo vía SPEI y envío nacional en balones.</p>
+    </section>
+
+    <section class="tarjeta info-dos-columnas">
+      <div>
+        <h3>¿Para qué es?</h3>
+        <p>Para  cubrir gastos operativos de nuestra cancha, subsidiar nuestra participación en Circuitos Estatales y el Festival Nacional Infantil y Juvenil 2027.</p>
+      </div>
+      <div>
+        <h3>¿Por qué comprar?</h3>
+        <p>Con tu boleto apoyas el talento local, cupo limitado en boletos, sorteo en vivo frente a todos y seguimiento directo con el club.</p>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="encabezado-boletos">
+        <div>
+          <h2>Elige tus números</h2>
+          <p id="contador" class="contador">Cargando boletos...</p>
+        </div>
+        <div class="controles">
+          <input id="buscar" type="search" inputmode="numeric" placeholder="Buscar número..." />
+          <button id="solo-disponibles" type="button" class="btn-filtro">Solo disponibles</button>
+        </div>
+      </div>
+
+      <div class="leyenda">
+        <span><i class="muestra disponible"></i>Disponible</span>
+        <span><i class="muestra seleccionado"></i>Seleccionado</span>
+        <span><i class="muestra apartado"></i>Apartado</span>
+        <span><i class="muestra pagado"></i>Pagado</span>
+      </div>
+
+      <div id="grid-boletos" class="grid-boletos"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <p class="footer__copy">
+     Leonas Huauchinango Volleyball Club 2027 &copy;. Todos los derechos reservados. V1.0
+  </p>
+</footer>
+
+
+  <div id="barra-seleccion" class="barra-seleccion oculta">
+    <div class="barra-info">
+      <strong id="sel-resumen">0 boletos — $0 MXN</strong>
+      <small id="sel-numeros"></small>
+    </div>
+    <div class="barra-acciones">
+      <button id="btn-limpiar" type="button" class="btn-secundario">Limpiar</button>
+      <button id="btn-whatsapp" type="button" class="btn-whatsapp">Apartar por WhatsApp</button>
+    </div>
+  </div>
+
+  <script src="carousel.js"></script>
+</body>
+</html>
